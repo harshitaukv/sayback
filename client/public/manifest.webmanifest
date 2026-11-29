@@ -1,0 +1,19 @@
+{
+  "name": "SayBack: understand your loan",
+  "short_name": "SayBack",
+  "description": "Hear your loan in your language, check you understood it, track payments and know your rights.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffaf3",
+  "theme_color": "#6a4cc2",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Check a loan offer", "url": "/offer" },
+    { "name": "Practice loan", "url": "/my/practice" }
+  ]
+}

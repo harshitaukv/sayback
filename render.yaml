@@ -1,0 +1,28 @@
+# One-click deploy on Render (https://render.com): New > Blueprint > pick this repository.
+# Render serves it over HTTPS, which browsers need before they allow the microphone.
+# The free plan has no disk, so data resets when the service restarts; that suits a public demo.
+# For real use, choose a paid plan, uncomment the disk, set DEMO_TOOLS=off and set ADMIN_EMAIL / ADMIN_PASSWORD.
+services:
+  - type: web
+    name: sayback
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEMO_TOOLS
+        value: "on"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SEAL_SECRET
+        generateValue: true
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+    # disk:
+    #   name: sayback-data
+    #   mountPath: /data
+    #   sizeGB: 1

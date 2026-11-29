@@ -1,0 +1,33 @@
+# Start SayBack with one command:
+#   docker compose up --build
+#
+# Home page and borrower check:  http://localhost:3000
+# Loan officer console:          http://localhost:3000/officer
+# Demo sign-in (shown on the sign-in page): demo@sayback.app / SayBack@2026
+#
+# No API keys are needed. Every setting below is optional.
+services:
+  sayback:
+    build: .
+    image: sayback:latest
+    ports:
+      - "3000:3000"
+    environment:
+      # Demo account, sample data and the seal test. Set to "off" for a real deployment.
+      DEMO_TOOLS: ${DEMO_TOOLS:-on}
+      # First administrator for a real deployment.
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Cloud voice for Indian languages the borrower's browser cannot speak (Sarvam AI).
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      # AI model for answers the built-in rules cannot read.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # Behind an HTTPS proxy or hosting platform: secure cookies and correct client addresses.
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+    volumes:
+      - sayback-data:/data
+    restart: unless-stopped
+
+volumes:
+  sayback-data:
